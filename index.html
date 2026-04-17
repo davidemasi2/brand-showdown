@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ShopHealthcare — Brand Showdown (16 Treatments · v8 Freelancer Set)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;700&family=Domine:wght@400;500;700&family=Work+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #0a0a0a; color: #fff; }
+  .header { padding: 40px 48px 24px; border-bottom: 1px solid #222; }
+  .header h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .header p { font-size: 14px; color: #888; margin-top: 8px; }
+  .nav-bar { position: sticky; top: 0; z-index: 100; background: #0a0a0a; border-bottom: 1px solid #222; padding: 12px 48px; display: flex; gap: 8px; overflow-x: auto; }
+  .nav-bar a { padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; color: #aaa; text-decoration: none; white-space: nowrap; border: 1px solid #333; transition: all 0.15s; }
+  .nav-bar a:hover, .nav-bar a.active { color: #fff; border-color: #fff; background: #1a1a1a; }
+  .nav-bar a.new { color: #ffb454; border-color: #5a3a10; }
+  .nav-bar a.new:hover, .nav-bar a.new.active { color: #fff; border-color: #ffb454; background: #1a1408; }
+  .nav-bar a.v8 { color: #7ee7ff; border-color: #0f3a48; }
+  .nav-bar a.v8:hover, .nav-bar a.v8.active { color: #fff; border-color: #7ee7ff; background: #08141a; }
+  .treatment { padding: 48px; border-bottom: 1px solid #1a1a1a; }
+  .treatment.new { background: linear-gradient(180deg, #0c0a06 0%, #0a0a0a 120px); }
+  .treatment.v8 { background: linear-gradient(180deg, #061014 0%, #0a0a0a 120px); }
+  .treatment-header .badge.v8 { background: #7ee7ff; color: #08141a; }
+  .treatment-header .badge.pending { background: #444; color: #aaa; }
+  .treatment-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .treatment-header h2 { font-size: 22px; font-weight: 700; }
+  .treatment-header .num { font-size: 13px; color: #555; font-weight: 600; }
+  .treatment-header .vibe { font-size: 14px; color: #666; font-style: italic; }
+  .treatment-header .badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 3px 8px; background: #ffb454; color: #0a0a0a; border-radius: 3px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .page-col { background: #111; border-radius: 8px; overflow: hidden; border: 1px solid #222; }
+  .page-col .label { padding: 12px 16px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #888; background: #0d0d0d; border-bottom: 1px solid #222; }
+  .page-col img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+  .page-col img.zoomed { cursor: zoom-out; }
+  .pending { padding: 80px 24px; text-align: center; color: #555; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; }
+  .pending::before { content: "◌"; display: block; font-size: 32px; margin-bottom: 12px; color: #333; }
+
+  /* Full-fidelity HTML page mockups (per-direction) */
+  .preview { position: relative; display: flex; flex-direction: column; }
+  .preview .preview-tag { position: absolute; top: 16px; right: 18px; z-index: 5; font-family: 'Inter', sans-serif; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; padding: 4px 8px; border-radius: 2px; background: rgba(0,0,0,0.06); color: inherit; opacity: 0.55; }
+  .preview section { padding: 48px 44px; }
+  .preview .topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 44px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+  .preview .topbar .nav { display: flex; gap: 22px; font-size: 12px; letter-spacing: 0.04em; text-transform: none; font-weight: 500; opacity: 0.75; }
+  .preview .hero { padding: 64px 44px 56px; }
+  .preview .hero .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 20px; }
+  .preview .hero .h1 { font-size: 42px; line-height: 1.12; letter-spacing: -0.015em; margin-bottom: 20px; }
+  .preview .hero .sub { font-size: 16px; line-height: 1.6; max-width: 520px; margin-bottom: 28px; opacity: 0.8; }
+  .preview .hero .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .preview .cta { display: inline-block; padding: 14px 22px; font-size: 13px; font-weight: 600; border-radius: 0; text-decoration: none; cursor: pointer; transition: opacity 180ms ease, transform 180ms ease; min-height: 44px; line-height: 1.2; }
+  .preview .cta:hover { opacity: 0.88; }
+  .preview .cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .preview .cta.ghost { background: transparent; }
+  .preview a { cursor: pointer; }
+  .preview .persona-shelf a:hover { opacity: 1; padding-left: 6px; transition: padding 180ms ease; }
+  .preview .topbar .nav a:hover { opacity: 1; }
+  .preview h3 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin-bottom: 20px; opacity: 0.65; }
+  .preview .h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 20px; }
+  .preview .p { font-size: 15px; line-height: 1.65; margin-bottom: 14px; }
+  .preview .rule { height: 1px; width: 100%; margin: 0; }
+  .preview .trust-strip { display: flex; gap: 36px; padding: 24px 44px; font-size: 12px; letter-spacing: 0.06em; flex-wrap: wrap; }
+  .preview .trust-strip strong { font-feature-settings: 'tnum'; font-variant-numeric: tabular-nums; font-weight: 700; margin-right: 6px; }
+  .preview .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .preview .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .preview .cell { display: flex; flex-direction: column; gap: 6px; }
+  .preview .cell .k { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; opacity: 0.7; }
+  .preview .cell .v { font-feature-settings: 'tnum'; font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 600; }
+  .preview .cell .d { font-size: 13px; line-height: 1.5; opacity: 0.75; }
+  .preview .plan-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .preview .plan-table th { text-align: left; padding: 12px 0; font-weight: 600; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+  .preview .plan-table td { padding: 14px 0; font-feature-settings: 'tnum'; font-variant-numeric: tabular-nums; vertical-align: top; }
+  .preview .persona-shelf { display: flex; flex-direction: column; gap: 10px; }
+  .preview .persona-shelf a { text-decoration: none; color: inherit; padding: 14px 0; font-size: 15px; display: flex; justify-content: space-between; align-items: center; opacity: 0.9; }
+  .preview .persona-shelf a::after { content: "→"; opacity: 0.5; }
+  .preview .nora-block { padding: 40px 44px; }
+  .preview .nora-block .label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; opacity: 0.7; display: flex; align-items: center; gap: 8px; }
+  .preview .nora-block .label .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .preview .nora-block .line { font-size: 17px; line-height: 1.6; }
+  .preview .disclosure { padding: 36px 44px; font-size: 12px; line-height: 1.7; opacity: 0.8; }
+  .preview .disclosure .k { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; margin-bottom: 10px; display: block; opacity: 0.7; }
+  .preview .faq .q { font-weight: 600; font-size: 15px; margin-top: 20px; margin-bottom: 8px; }
+  .preview .faq .a { font-size: 14px; line-height: 1.65; opacity: 0.85; }
+  .preview .footer { padding: 28px 44px; font-size: 11px; letter-spacing: 0.05em; opacity: 0.6; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .preview .calc-block { padding: 28px; border: 1px solid currentColor; }
+  .preview .calc-input { padding: 10px 12px; border: 1px solid currentColor; background: transparent; font-family: inherit; font-size: 14px; margin-top: 6px; width: 100%; color: inherit; }
+  .preview .bar-row { display: grid; grid-template-columns: 140px 1fr 80px; gap: 14px; align-items: center; padding: 10px 0; font-size: 13px; }
+  .preview .bar-track { height: 18px; background: rgba(0,0,0,0.08); position: relative; }
+  .preview .bar-fill { height: 100%; position: absolute; top: 0; left: 0; }
+
+  /* 08 ALMANAC — cream + charcoal + coral */
+  .preview-almanac { background: #F9F1E9; color: #2A2A2A; font-family: 'Inter', sans-serif; }
+  .preview-almanac .eyebrow { color: #FF6B4A; }
+  .preview-almanac .h1 { font-family: 'EB Garamond', serif; font-weight: 600; font-size: 42px; letter-spacing: -0.005em; }
+  .preview-almanac .sub { color: #2A2A2A; opacity: 0.75; }
+  .preview-almanac .rule { background: #2A2A2A; opacity: 0.15; }
+  .preview-almanac .cta { background: #FF6B4A; color: #fff; }
+  .preview-almanac .cell .v { font-family: 'EB Garamond', serif; font-size: 24px; }
+  .preview-almanac .footnote { font-family: 'EB Garamond', serif; font-style: italic; font-size: 13px; opacity: 0.6; }
+
+  /* 09 REFORM — cream + navy + muted gold */
+  .preview-reform { background: #F5EFDC; color: #1E3A5F; font-family: 'Inter', sans-serif; }
+  .preview-reform .eyebrow { color: #1E3A5F; opacity: 0.7; }
+  .preview-reform .h1 { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 44px; letter-spacing: -0.015em; color: #1E3A5F; }
+  .preview-reform .sub { color: #1A1A1A; }
+  .preview-reform .rule { background: #1E3A5F; opacity: 0.15; }
+  .preview-reform .cta { background: #E8B34B; color: #1E3A5F; font-weight: 700; }
+  .preview-reform .manifesto { font-family: 'DM Sans', sans-serif; font-style: italic; font-size: 18px; line-height: 1.5; color: #1E3A5F; }
+  .preview-reform .bullet { font-size: 14px; line-height: 1.7; color: #1A1A1A; }
+
+  /* 10 REPORT CARD — manila + carbon + safety orange */
+  .preview-report-card { background: #F3EEE0; color: #0E0E0E; font-family: 'Inter', sans-serif; }
+  .preview-report-card .eyebrow { font-family: 'IBM Plex Mono', monospace; font-weight: 600; letter-spacing: 0.1em; color: #0E0E0E; }
+  .preview-report-card .score { font-size: 128px; line-height: 0.9; font-weight: 700; color: #FF5E1A; font-feature-settings: 'tnum'; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .preview-report-card .score-out { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin-top: 4px; }
+  .preview-report-card .h1 { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 28px; }
+  .preview-report-card .rule { background: #0E0E0E; opacity: 0.2; }
+  .preview-report-card .cta { background: #FF5E1A; color: #fff; }
+  .preview-report-card .row { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 0; border-bottom: 1px solid rgba(14,14,14,0.1); }
+  .preview-report-card .row .num { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0; text-transform: none; font-feature-settings: 'tnum'; font-variant-numeric: tabular-nums; }
+  .preview-report-card .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* 11 DISPATCH — cream + black + spot red eyebrow */
+  .preview-dispatch { background: #F5EFDC; color: #111111; font-family: 'Inter', sans-serif; }
+  .preview-dispatch .masthead { font-family: 'Domine', serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 1px solid #111; }
+  .preview-dispatch .eyebrow { color: #C81D25; font-weight: 700; font-size: 12px; }
+  .preview-dispatch .h1 { font-family: 'Domine', serif; font-weight: 700; font-size: 40px; line-height: 1.12; letter-spacing: -0.01em; }
+  .preview-dispatch .byline { font-style: italic; font-size: 13px; opacity: 0.7; }
+  .preview-dispatch .rule { background: #111; opacity: 0.25; height: 1px; }
+  .preview-dispatch .cta { background: #111; color: #F5EFDC; }
+  .preview-dispatch .lede { font-family: 'Domine', serif; font-size: 17px; line-height: 1.6; font-style: italic; }
+
+  /* 12 CO-OP — warm cream + olive + copper */
+  .preview-coop { background: #F5F0E6; color: #1F1F1F; font-family: 'Inter', sans-serif; }
+  .preview-coop .masthead { display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #3D4F2D; }
+  .preview-coop .masthead .copper-dot { width: 8px; height: 8px; border-radius: 50%; background: #B8784D; }
+  .preview-coop .h1 { font-family: 'Work Sans', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.15; letter-spacing: -0.01em; color: #1F1F1F; }
+  .preview-coop .stat { font-family: 'Work Sans', sans-serif; font-weight: 700; font-size: 72px; color: #3D4F2D; line-height: 1; font-feature-settings: 'tnum'; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .preview-coop .stat-label { font-size: 13px; color: #B8784D; margin-top: 6px; }
+  .preview-coop .rule { background: #3D4F2D; opacity: 0.2; }
+  .preview-coop .cta { background: #3D4F2D; color: #F5F0E6; }
+  .preview-coop .cta.ghost { background: transparent; border: 1px solid #3D4F2D; color: #3D4F2D; }
+  .preview-coop .row { display: flex; gap: 10px; }
+
+  @media (max-width: 900px) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>ShopHealthcare — Brand Showdown</h1>
+  <p>16 brand treatments applied to 2 pages (Homepage + F1 Subsidy Shock). Initial set 2026-04-15 (7 directions shipped as Stitch renders in project 14535614973376192972). Expanded 2026-04-16 with 5 directions (Almanac, Reform, Report Card, Dispatch, Co-op). <strong>v8 Freelancer Set 2026-04-17</strong>: 4 bold radically-different directions added for the freelancer/self-employed demo — #13 Grade (Score v2, blue-book exam), #14 Ledger (Receipt v2, 1920s accountant), #15 Operator (novel Ramp/Mercury/Linear LIGHT-mode dashboard), #16 Studio (novel Figma/Linear editorial creative-tool). Each v8 direction lives in its own Stitch project. Light mode throughout. Killed: Terminal, Rave, Vault. Public Service (#03) flagged for re-render.</p>
+</div>
+
+<nav class="nav-bar">
+  <a href="#calm-hand">Calm Hand</a>
+  <a href="#receipt">Receipt</a>
+  <a href="#public-service">Public Service</a>
+  <a href="#protest">Protest</a>
+  <a href="#score">Score</a>
+  <a href="#club">Club</a>
+  <a href="#headline">Headline</a>
+  <a href="#almanac" class="new">Almanac</a>
+  <a href="#reform" class="new">Reform</a>
+  <a href="#report-card" class="new">Report Card</a>
+  <a href="#dispatch" class="new">Dispatch</a>
+  <a href="#coop" class="new">Co-op</a>
+  <a href="#grade" class="v8">Grade ▸ v8</a>
+  <a href="#ledger" class="v8">Ledger ▸ v8</a>
+  <a href="#operator" class="v8">Operator ▸ v8</a>
+  <a href="#studio" class="v8">Studio ▸ v8</a>
+</nav>
+
+<!-- 1. CALM HAND -->
+<section class="treatment" id="calm-hand">
+  <div class="treatment-header">
+    <span class="num">01</span>
+    <h2>The Calm Hand</h2>
+    <span class="vibe">Quiet confidence. Monocle / Stripe / early Mailchimp.</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/calm-hand-hp.png" alt="Calm Hand Homepage" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/calm-hand-f1.png" alt="Calm Hand F1" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 2. RECEIPT -->
+<section class="treatment" id="receipt">
+  <div class="treatment-header">
+    <span class="num">02</span>
+    <h2>The Receipt</h2>
+    <span class="vibe">Document-forward honesty. Manila + mono + Safety Orange.</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/receipt-hp.png" alt="Receipt Homepage" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/receipt-f1.png" alt="Receipt F1" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PUBLIC SERVICE -->
+<section class="treatment" id="public-service">
+  <div class="treatment-header">
+    <span class="num">03</span>
+    <h2>The Public Service</h2>
+    <span class="vibe">Civic utility. Gov.uk / MTA wayfinding / Apple Health Records.</span>
+    <span class="badge" style="background:#444;color:#aaa;">re-render pending</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/public-service-hp.png" alt="Public Service Homepage" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/public-service-f1.png" alt="Public Service F1" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PROTEST -->
+<section class="treatment" id="protest">
+  <div class="treatment-header">
+    <span class="num">04</span>
+    <h2>The Protest</h2>
+    <span class="vibe">Activist challenger. Patagonia / Oatly / Bernie 2020.</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/protest-hp.png" alt="Protest Homepage" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/protest-f1.png" alt="Protest F1" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SCORE -->
+<section class="treatment" id="score">
+  <div class="treatment-header">
+    <span class="num">05</span>
+    <h2>The Score</h2>
+    <span class="vibe">Viral data reveal. Spotify Wrapped / Credit Karma.</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/score-hp.png" alt="Score Homepage" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/score-f1.png" alt="Score F1" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CLUB -->
+<section class="treatment" id="club">
+  <div class="treatment-header">
+    <span class="num">06</span>
+    <h2>The Club</h2>
+    <span class="vibe">Membership identity. Costco / USAA / Amex Black.</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/club-hp.png" alt="Club Homepage" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/club-f1.png" alt="Club F1" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 7. HEADLINE -->
+<section class="treatment" id="headline">
+  <div class="treatment-header">
+    <span class="num">07</span>
+    <h2>The Headline</h2>
+    <span class="vibe">Tabloid front page. NY Post / TMZ / WikiLeaks.</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/headline-hp.png" alt="Headline Homepage" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/headline-f1.png" alt="Headline F1" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ALMANAC (NEW — Receipt v2 humanist) -->
+<section class="treatment new" id="almanac">
+  <div class="treatment-header">
+    <span class="num">08</span>
+    <h2>The Almanac</h2>
+    <span class="vibe">Humanist field guide. Wirecutter × Lemonade × NYT Cooking. Cream + soft charcoal + coral.</span>
+    <span class="badge">new</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/almanac-hp.png" alt="Almanac Homepage (v7)" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/almanac-f1.png" alt="Almanac F1 (v7)" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 9. REFORM (NEW — Protest v2 softened) -->
+<section class="treatment new" id="reform">
+  <div class="treatment-header">
+    <span class="num">09</span>
+    <h2>The Reform</h2>
+    <span class="vibe">Movement voice, constructive register. Navy + muted gold. "We believe" not "we refuse."</span>
+    <span class="badge">new</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/reform-hp.png" alt="Reform Homepage (v7)" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/reform-f1.png" alt="Reform F1 (v7)" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 10. REPORT CARD (NEW — Receipt × Score hybrid) -->
+<section class="treatment new" id="report-card">
+  <div class="treatment-header">
+    <span class="num">10</span>
+    <h2>The Report Card</h2>
+    <span class="vibe">Clinical Coverage Score. Credit Karma × IRS notice × medical chart. Manila + carbon + Safety Orange.</span>
+    <span class="badge">new</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/report-card-hp.png" alt="Report Card Homepage (v7)" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/report-card-f1.png" alt="Report Card F1 (v7)" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 11. DISPATCH (NEW — Headline v2 investigative) -->
+<section class="treatment new" id="dispatch">
+  <div class="treatment-header">
+    <span class="num">11</span>
+    <h2>The Dispatch</h2>
+    <span class="vibe">Investigative journalism. ProPublica × NYT Magazine. Cream + black + one spot-red eyebrow.</span>
+    <span class="badge">new</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/dispatch-hp.png" alt="Dispatch Homepage (v7)" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/dispatch-f1.png" alt="Dispatch F1 (v7)" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 12. CO-OP (NEW — Club v2 cooperative) -->
+<section class="treatment new" id="coop">
+  <div class="treatment-header">
+    <span class="num">12</span>
+    <h2>The Co-op</h2>
+    <span class="vibe">Member-owned cooperative. REI × Vanguard × co-op grocery. Warm cream + olive + copper. No plastic cards.</span>
+    <span class="badge">new</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/coop-hp.png" alt="Co-op Homepage (v7)" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/coop-f1.png" alt="Co-op F1 (v7)" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 13. GRADE (V8 — Score v2, blue-book exam) -->
+<section class="treatment v8" id="grade">
+  <div class="treatment-header">
+    <span class="num">13</span>
+    <h2>The Grade</h2>
+    <span class="vibe">Blue-book exam · red-pen report. Score v2 for freelancers. Paper Blue-Book Cream + Ink Graphite + Teacher Red + CTA Orange. Stitch project 313092491008782794.</span>
+    <span class="badge v8">v8 freelancer</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/grade-hp.png" alt="Grade Homepage" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/grade-f1.png" alt="Grade F1" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 14. LEDGER (V8 — Receipt v2, 1920s accountant) -->
+<section class="treatment v8" id="ledger">
+  <div class="treatment-header">
+    <span class="num">14</span>
+    <h2>The Ledger</h2>
+    <span class="vibe">1920s double-entry bookkeeping. Receipt v2 for freelancers. Paper Ledger Green + Quill + Credit Green + Ledger Red. Old-style tabular figs. Stitch project 14287314978087787943.</span>
+    <span class="badge v8">v8 freelancer</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/ledger-hp.png" alt="Ledger Homepage" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/ledger-f1.png" alt="Ledger F1" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 15. OPERATOR (V8 — novel Ramp/Mercury/Linear LIGHT-mode dashboard) -->
+<section class="treatment v8" id="operator">
+  <div class="treatment-header">
+    <span class="num">15</span>
+    <h2>The Operator</h2>
+    <span class="vibe">Novel concept. Ramp / Mercury / Linear LIGHT-mode dashboard. Built for one-person companies. Canvas + Operator Ink + Operator Blue + status pills only. Inter + Plex Sans + Geist Mono. Stitch project 3322244600168980473.</span>
+    <span class="badge v8">v8 freelancer</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/operator-hp.png" alt="Operator Homepage" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <img src="brand-showdown-assets/operator-f1.png" alt="Operator F1" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- 16. STUDIO (V8 — novel Figma/Linear editorial creative-tool) -->
+<section class="treatment v8" id="studio">
+  <div class="treatment-header">
+    <span class="num">16</span>
+    <h2>The Studio</h2>
+    <span class="vibe">Novel concept. Figma / Linear / Framer / Arc editorial creative-tool. Care worth picking out — like picking a typeface. Linen + Canvas Cream + Electric Violet + Studio Ink. Newsreader display + Inter body. Stitch project 10416002795082203234.</span>
+    <span class="badge v8">v8 freelancer</span>
+    <span class="badge pending">F1 re-fire pending</span>
+  </div>
+  <div class="pair">
+    <div class="page-col">
+      <div class="label">Homepage</div>
+      <img src="brand-showdown-assets/studio-hp.png" alt="Studio Homepage" loading="lazy"/>
+    </div>
+    <div class="page-col">
+      <div class="label">F1 Subsidy Shock</div>
+      <div class="pending">F1 re-fire pending<br/><span style="font-size:10px;opacity:0.7;">MCP timed out · backend completion pending · poll Stitch project 10416002795082203234</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Click to zoom images
+  document.querySelectorAll('.page-col img').forEach(img => {
+    img.addEventListener('click', () => {
+      img.classList.toggle('zoomed');
+      if (img.classList.contains('zoomed')) {
+        img.style.maxWidth = 'none';
+        img.style.width = '2560px';
+      } else {
+        img.style.maxWidth = '';
+        img.style.width = '100%';
+      }
+    });
+  });
+  // Highlight active nav on scroll
+  const sections = document.querySelectorAll('.treatment');
+  const navLinks = document.querySelectorAll('.nav-bar a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector(`.nav-bar a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
